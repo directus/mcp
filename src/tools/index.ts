@@ -3,6 +3,7 @@ import type { ToolDefinition } from '../types/tool.js';
 import { readCommentsTool, upsertCommentTool } from './comments.js';
 import {
 	createFieldTool,
+	deleteFieldTool,
 	readFieldsTool,
 	readFieldTool,
 	updateFieldTool,
@@ -53,6 +54,7 @@ export const getTools = (config: Config) => {
 		readFieldTool,
 		createFieldTool,
 		updateFieldTool,
+		deleteFieldTool,
 		// Comments
 		readCommentsTool,
 		upsertCommentTool,
