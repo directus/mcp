@@ -1,5 +1,6 @@
 import {
 	createField,
+	deleteField,
 	readField,
 	readFields,
 	readFieldsByCollection,
@@ -96,6 +97,27 @@ export const updateFieldTool = defineTool('update-field', {
 	handler: async (directus, { collection, field, data }) => {
 		try {
 			const result = await directus.request(updateField(collection, field, data));
+			return formatSuccessResponse(result);
+		}
+		catch (error) {
+			return formatErrorResponse(error);
+		}
+	},
+});
+
+export const deleteFieldTool = defineTool('delete-field', {
+	description: 'Delete a field from a collection. Please confirm with the user before deleting.',
+	annotations: {
+		title: 'Delete Field',
+		destructiveHint: true,
+	},
+	inputSchema: z.object({
+		collection: z.string().describe('The name (ID) of the collection containing the field.'),
+		field: z.string().describe('The name (ID) of the field to delete.'),
+	}),
+	handler: async (directus, { collection, field }) => {
+		try {
+			const result = await directus.request(deleteField(collection, field));
 			return formatSuccessResponse(result);
 		}
 		catch (error) {
